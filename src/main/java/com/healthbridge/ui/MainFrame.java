@@ -62,6 +62,9 @@ public class MainFrame extends JFrame {
         JButton prescriptionButton = createNavButton("Prescriptions");
         JButton billingButton = createNavButton("Billing & Reports");
 
+        // New Complete Patient History button
+        JButton historyButton = createNavButton("Complete Patient History");
+
         // Navigation actions
         dashboardButton.addActionListener(e -> showDashboard());
         patientButton.addActionListener(e -> showPatientManagement());
@@ -71,6 +74,9 @@ public class MainFrame extends JFrame {
         prescriptionButton.addActionListener(e -> showPrescriptions());
         billingButton.addActionListener(e -> showBillingManagement());
 
+        // New navigation action
+        historyButton.addActionListener(e -> showCompletePatientHistory());
+
         // Add buttons to sidebar
         sidebar.add(dashboardButton);
         sidebar.add(patientButton);
@@ -79,6 +85,9 @@ public class MainFrame extends JFrame {
         sidebar.add(recordsButton);
         sidebar.add(prescriptionButton);
         sidebar.add(billingButton);
+
+        // New sidebar option
+        sidebar.add(historyButton);
 
         // Make sidebar scrollable
         JScrollPane sidebarScroll = new JScrollPane(sidebar);
@@ -314,6 +323,20 @@ public class MainFrame extends JFrame {
 
         mainContent.add(
                 new BillingPanel(),
+                BorderLayout.CENTER
+        );
+
+        mainContent.revalidate();
+        mainContent.repaint();
+    }
+
+    // Show Complete Patient Medical History
+    private void showCompletePatientHistory() {
+
+        mainContent.removeAll();
+
+        mainContent.add(
+                new MedicalHistoryPanel(),
                 BorderLayout.CENTER
         );
 
