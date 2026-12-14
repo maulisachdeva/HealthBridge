@@ -1,8 +1,5 @@
 package com.healthbridge;
 
-public class ReportDAOCheck {
-    package com.healthbridge;
-
 import com.healthbridge.dao.ReportDAO;
 
 import java.sql.SQLException;
@@ -23,5 +20,4 @@ public class ReportDAOCheck {
         System.out.println("Financial:    " + dao.getFinancialStatistics(date));
         System.out.println("Diagnoses:    " + dao.getDiagnosisStatistics(date));
     }
-}
 }
