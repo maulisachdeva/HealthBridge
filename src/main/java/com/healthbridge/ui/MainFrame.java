@@ -1,4 +1,3 @@
-
 package com.healthbridge.ui;
 
 import javax.swing.*;
@@ -61,9 +60,8 @@ public class MainFrame extends JFrame {
         JButton recordsButton = createNavButton("Medical Records");
         JButton prescriptionButton = createNavButton("Prescriptions");
         JButton billingButton = createNavButton("Billing & Reports");
-
-        // New Complete Patient History button
         JButton historyButton = createNavButton("Complete Patient History");
+        JButton dailyReportButton = createNavButton("Daily Clinic Reports");
 
         // Navigation actions
         dashboardButton.addActionListener(e -> showDashboard());
@@ -73,9 +71,8 @@ public class MainFrame extends JFrame {
         recordsButton.addActionListener(e -> showMedicalRecords());
         prescriptionButton.addActionListener(e -> showPrescriptions());
         billingButton.addActionListener(e -> showBillingManagement());
-
-        // New navigation action
         historyButton.addActionListener(e -> showCompletePatientHistory());
+        dailyReportButton.addActionListener(e -> showDailyReports());
 
         // Add buttons to sidebar
         sidebar.add(dashboardButton);
@@ -85,9 +82,8 @@ public class MainFrame extends JFrame {
         sidebar.add(recordsButton);
         sidebar.add(prescriptionButton);
         sidebar.add(billingButton);
-
-        // New sidebar option
         sidebar.add(historyButton);
+        sidebar.add(dailyReportButton);
 
         // Make sidebar scrollable
         JScrollPane sidebarScroll = new JScrollPane(sidebar);
@@ -329,17 +325,16 @@ public class MainFrame extends JFrame {
         mainContent.revalidate();
         mainContent.repaint();
     }
-
-    // Show Complete Patient Medical History
     private void showCompletePatientHistory() {
-
         mainContent.removeAll();
+        mainContent.add(new MedicalHistoryPanel(), BorderLayout.CENTER);
+        mainContent.revalidate();
+        mainContent.repaint();
+    }
 
-        mainContent.add(
-                new MedicalHistoryPanel(),
-                BorderLayout.CENTER
-        );
-
+    private void showDailyReports() {
+        mainContent.removeAll();
+        mainContent.add(new DailyReportPanel(), BorderLayout.CENTER);
         mainContent.revalidate();
         mainContent.repaint();
     }
